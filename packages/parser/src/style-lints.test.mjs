@@ -2275,6 +2275,18 @@ test("ol-style-full-name: aliases outside their active profile or without an act
     ["fd", "rt"],
   );
   assert.deepEqual(withoutHeritageTurtle.filter(isFullName), []);
+  const withoutData = checkStyle("fd 40\nrt 90", [
+    "core-language",
+    "turtle-rendering",
+    "heritage",
+  ]).filter(isFullName);
+  assert.deepEqual(
+    withoutData.map(({ params }) => params),
+    [
+      { alias: "fd", preferred: "forward" },
+      { alias: "rt", preferred: "right" },
+    ],
+  );
   const withoutHeritage = checkStyle("bf 1", ["core-language", "data"]);
   assert.ok(
     withoutHeritage.some(
@@ -2295,14 +2307,16 @@ test("ol-style-full-name: aliases outside their active profile or without an act
 });
 
 test("ol-style-full-name: an alias spelling cannot be declared as a user procedure", () => {
-  const diagnostics = checkStyle("define fd\n  return 1\nend define", [
-    "core-language",
-  ]);
-  assert.ok(
-    diagnostics.some((diagnostic) => diagnostic.code === "ol-reserved-word"),
-    "declaring the alias spelling must remain a reserved-word error",
-  );
-  assert.deepEqual(diagnostics.filter(isFullName), []);
+  for (const alias of [...OL.heritageAliasNames(), ...OL.turtleAliasNames()]) {
+    const diagnostics = checkStyle(`define ${alias}\n  return 1\nend define`, [
+      "core-language",
+    ]);
+    assert.ok(
+      diagnostics.some((diagnostic) => diagnostic.code === "ol-reserved-word"),
+      `declaring ${alias} must remain a reserved-word error`,
+    );
+    assert.deepEqual(diagnostics.filter(isFullName), []);
+  }
 });
 
 test("ol-style-full-name: a user-defined procedure call is not treated as an alias", () => {

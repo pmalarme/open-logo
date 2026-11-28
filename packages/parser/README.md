@@ -18,10 +18,11 @@ and the syntax + semantic **checker** (parse/semantic lint + `ol-style-*` style 
 `ol-style-full-name` warning points at an active primitive alias and includes its source spelling
 in `params.alias` and the available canonical replacement in `params.preferred`
 (`spec/tooling.md#layer-3-style-lints`).
-The `fd 100` / `rt 90` calls in that section are Heritage aliases for Turtle commands, so their
-warnings require Heritage and its Data and Turtle & Rendering dependencies. For a Turtle-only alias,
-`setcolor` warns in favor of `set_color` with Core and Turtle & Rendering. An uppercase alias may
-also receive `ol-style-name-case`, since the rules check different properties.
+The `fd 100` / `rt 90` calls in that section are Heritage aliases for Turtle commands. `check()`
+warns when Heritage and Turtle & Rendering are active; a conforming Heritage profile claim also
+requires Data. For a Turtle-only alias, `setcolor` warns in favor of `set_color` with Core and
+Turtle & Rendering. An uppercase alias may also receive `ol-style-name-case`, since the rules check
+different properties.
 
 ## Semantic tokens (LSP contract) for studio
 
